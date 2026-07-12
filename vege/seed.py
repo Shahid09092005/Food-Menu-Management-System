@@ -1,5 +1,5 @@
 from faker import Faker
-from .models import Department, StudentID, StudentInfo
+from .models import Department, StudentID, StudentInfo , StudentReport, Subject
 import random
 
 
@@ -68,3 +68,27 @@ def seed_data():
 
 
     print("10 Student records created successfully!")
+
+
+
+def student_report_seed():
+    # Create Subjects
+    sub = ["Mathematics", "English", "C++", "Python", "SQL", "Java", "Data Structures", "Operating Systems"]
+    # A ForeignKey expects either:
+    #     a Subject object ✅
+    #     or the primary key (an integer) ✅
+    for subject in sub:
+        Subject.objects.get_or_create(
+            subject_name=subject
+    )
+    # Create Student Reports
+    students = StudentInfo.objects.all()
+    subjects = Subject.objects.all()
+    for student in students:
+        for subject in subjects:
+            StudentReport.objects.get_or_create(
+                student_name=student,
+                subject_name=subject,
+                student_mark=random.randint(0, 100)
+            )
+    

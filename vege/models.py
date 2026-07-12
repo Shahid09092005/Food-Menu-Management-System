@@ -28,7 +28,7 @@ class StudentID(models.Model):
     
 class StudentInfo(models.Model):
     student_id=models.OneToOneField(StudentID,on_delete=models.CASCADE,primary_key=True)
-    student_department=models.ForeignKey(Department,on_delete=models.CASCADE)
+    student_department=models.ForeignKey(Department,on_delete=models.CASCADE,related_name="students")
     student_name=models.CharField(max_length=100)
     student_age=models.PositiveIntegerField(default=18)
     student_email=models.EmailField(max_length=100,unique=True,null=False,blank=False)
@@ -39,7 +39,29 @@ class StudentInfo(models.Model):
     class Meta:
         verbose_name = "Student Information"
         ordering = ['student_id']
-    
         
+# student report
+# subject
+class Subject(models.Model):
+    subject_id = models.AutoField(primary_key=True)
+    subject_name = models.CharField(max_length=100, unique=True, null=False, blank=False)
+    def __str__(self):
+        return self.subject_name
+#
+class StudentReport(models.Model):
+    report_id = models.AutoField(primary_key=True)
+    student_name = models.ForeignKey(StudentInfo, on_delete=models.CASCADE, related_name="student_reports")
+    subject_name =models.ForeignKey(Subject, on_delete=models.CASCADE, related_name="subject_reports")
+    student_mark = models.PositiveIntegerField(default=0)
+    # student_department we can get from student_name because student_name is a ForeignKey to StudentInfo model and StudentInfo model has a ForeignKey to Department model. so we can get the department of the student from the student_name.
+    def __str__(self):
+        return f"{self.student_name.student_name} | {self.subject_name.subject_name} | {self.student_mark}"
+    # student_name.student_name because student_name is a ForeignKey to StudentInfo model and we want to access the student_name field of StudentInfo model. so we use student_name.student_name
+    class Meta:
+        verbose_name = "Student Report"
+        ordering = ['student_name', 'subject_name']
+        unique_together = ('student_name','subject_name')  # Ensure that each student can have only one report per per subject and student. This prevents duplicate reports for the same subject and student combination.
+
+
     
     
