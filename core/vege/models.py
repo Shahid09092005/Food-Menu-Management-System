@@ -35,9 +35,9 @@ class StudentInfo(models.Model):
     student_phone=models.CharField(max_length=15,unique=True,null=False,blank=False)
     student_address=models.TextField()
     def __str__(self): #return just enough info. so that we can identify the object. if we return all the fields then it will be too long and not readable. so we return only the most important fields that can identify the object.
-        return f"{self.student_id} | {self.student_name} | {self.student_department.department_name}"
+        return f"{self.student_id} | {self.student_name} | {self.student_department}"
     class Meta:
-        verbose_name = "Student Infomation"
+        verbose_name = "Student Information"
         ordering = ['student_id']
     
         
