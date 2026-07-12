@@ -8,7 +8,8 @@
     <style>
         /* Navbar styling */
         nav {
-            background-color: #333;
+            background-color: #4CAF50;
+             {% comment %} background: #2563eb; {% endcomment %}
             padding: 10px 20px;
             font-family: Arial, sans-serif;
         }
@@ -34,7 +35,7 @@
         }
 
         nav ul li a:hover {
-            background-color: #4CAF50;
+            background-color: #050606;
             border-radius: 5px;
         }
 
@@ -75,13 +76,13 @@
     <nav>
         <ul>
             <li><a href="/">Home</a></li>
-            <li><a href="/about/">About</a></li>
-            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/recipe/">Recipe</a></li>
+            <li><a href="/get_student_report/">Student Report</a></li>
             {% if  request.user.is_authenticated %}
                 <li><a href="/logout_recipe/">Logout</a></li>
             {% else %}
-                <li><a href="/register_recipe/">Register</a></li>
-                 <li><a href="/login_recipe/">Login</a></li>
+                {% comment %} <li><a href="/register_recipe/">Register</a></li>
+                 <li><a href="/login_recipe/">Login</a></li> {% endcomment %}
             {% endif %}
         </ul>
     </nav>

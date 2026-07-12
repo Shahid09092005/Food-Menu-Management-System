@@ -1,0 +1,322 @@
+{% extends 'base.html' %}
+
+{% block start %}
+
+{% comment %} Student Report Card {% endcomment %}
+<style>
+    nav {
+        background: #2563eb;
+    }
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #f2f4f8;
+        padding: 30px;
+    }
+
+    .report-card {
+        width: 85%;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    }
+
+    .title {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .title h1 {
+        color: #1e3a8a;
+        margin-bottom: 5px;
+    }
+
+    .title p {
+        color: #555;
+    }
+
+
+    /* Student Details */
+
+    .student-info {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-bottom: 25px;
+        padding: 20px;
+        background: #f8fafc;
+        border-radius: 10px;
+    }
+
+
+    .info-box {
+        font-size: 16px;
+    }
+
+    .info-box strong {
+        color: #1e3a8a;
+    }
+
+
+    /* Marks Table */
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+
+    th {
+        background: #2563eb;
+        color: white;
+        padding: 12px;
+    }
+
+
+    td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+    }
+
+
+    tr:hover {
+        background: #eff6ff;
+    }
+
+
+    /* Result Summary */
+
+    .summary {
+        margin-top: 25px;
+        display: grid;
+        grid-template-columns: repeat(4,1fr);
+        gap: 15px;
+    }
+
+
+    .summary-box {
+        background: #f1f5f9;
+        padding: 15px;
+        text-align:center;
+        border-radius: 10px;
+        font-size:18px;
+    }
+
+
+    .summary-box span {
+        display:block;
+        font-size:14px;
+        color:#555;
+        margin-bottom:5px;
+    }
+
+
+    .status{
+        color:green;
+        font-weight:bold;
+    }
+
+    .fail {
+    color: red;
+    font-weight: bold;
+    }
+
+    .pass {
+        color: green;
+        font-weight: bold;
+    }
+
+
+    @media(max-width:768px){
+
+        .report-card{
+            width:100%;
+            padding:15px;
+        }
+
+        .student-info{
+            grid-template-columns:1fr;
+        }
+
+        .summary{
+            grid-template-columns:1fr 1fr;
+        }
+
+    }
+
+</style>
+
+
+
+<div class="report-card">
+
+
+    <div class="title">
+        <h1>Student Report Card</h1>
+        <p>Academic Performance Report</p>
+    </div>
+
+
+
+    {% if student_report %}
+
+    <!-- Student Information -->
+
+    <div class="student-info">
+
+        <div class="info-box">
+            <strong>Student Name:</strong>
+            {{ student_report.0.student_name }}
+        </div>
+
+
+        <div class="info-box">
+            <strong>Student ID:</strong>
+            {{ student_report.0.student_name.student_id.student_id }}
+        </div>
+
+
+        <div class="info-box">
+            <strong>Email:</strong>
+            {{ student_report.0.student_name.student_email }}
+        </div>
+
+
+        <div class="info-box">
+            <strong>Phone:</strong>
+            {{ student_report.0.student_name.student_phone }}
+        </div>
+
+
+        <div class="info-box">
+            <strong>Address:</strong>
+            {{ student_report.0.student_name.student_address }}
+        </div>
+
+
+        <div class="info-box">
+            <strong>Department:</strong>
+            {{ student_report.0.student_name.student_department.department_name }}
+        </div>
+
+    </div>
+
+
+
+    <!-- Subject Marks -->
+
+
+    <h2>Subject Wise Marks</h2>
+
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Subject Name</th>
+                <th>Marks Obtained</th>
+                <th>Maximum Marks</th>
+            </tr>
+        </thead>
+
+
+        <tbody>
+
+        {% for stud in student_report %}
+
+            <tr>
+
+                <td>{{ forloop.counter }}</td>
+
+                <td>
+                    {{ stud.subject_name }}
+                </td>
+
+
+                <td>
+                    {% comment %} {{ stud.student_mark }} {% endcomment %}
+                    {% if stud.student_mark < 33 %}
+                        <strong class="fail">
+                            {{ stud.student_mark}}
+                        </strong>
+                        {% else %}
+                                {{ stud.student_mark }}
+                            </strong>
+                        {% endif %}
+                </td>
+
+                <td>
+                    {{ "100" }}
+
+            </tr>
+
+
+        {% endfor %}
+
+
+        </tbody>
+
+    </table>
+
+
+
+    <!-- Result Summary -->
+
+    <div class="summary">
+
+
+        <div class="summary-box">
+            <span>Total Marks</span>
+            {{marks_obtain.marks_obtain}}
+            {% comment %} {{total_marks}} {% endcomment %}
+        </div>
+
+
+        <div class="summary-box">
+            <span>Percentage</span>
+            {{percentage}}%
+        </div>
+
+
+        <div class="summary-box">
+            <span>Status</span>
+            {% if status == "Fail" %}
+                <strong class="fail">
+                    {{ status }}
+                </strong>
+            {% else %}
+                <strong class="pass">
+                    {{ status }}
+                </strong>
+            {% endif %}
+        </div>
+
+
+        <div class="summary-box">
+            <span>Rank</span>
+            1
+        </div>
+
+
+    </div>
+
+
+
+    {% else %}
+
+        <h3 style="text-align:center;">
+            No Report Found
+        </h3>
+
+    {% endif %}
+
+
+
+</div>
+
+
+{% endblock %}

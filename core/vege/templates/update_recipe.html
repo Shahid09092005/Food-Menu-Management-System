@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% block start %}
+
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 50%;
+            margin: 40px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #444;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        img {
+            display: block;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        button {
+            width: 100%;
+            background: #28a745;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #218838;
+        }
+
+        .section {
+            margin-bottom: 15px;
+        }
+
+    </style>
+
+   
+
+
+{% comment %} Updating the recipe form starts here {% endcomment %}
+<div class="container">
+
+    <h2>Update Recipe</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="section">
+            <label> Name</label>
+            <input type="text" name="recipe_name" value="{{ recipe_data.recipe_name }}" required>
+        </div>
+
+        <div class="section">
+            <label>Price</label>
+            <input type="number" step="0.01" name="recipe_price" value="{{ recipe_data.recipe_price }}" required>
+        </div>
+
+        <div class="section">
+            <label>Description</label>
+            <textarea name="recipe_description" rows="5" required>{{ recipe_data.recipe_description }}</textarea>
+        </div>
+
+        <div class="section">
+            <label>Current Image</label>
+            <img src="{{ recipe_data.recipe_image.url }}" width="300" height="300" alt="Current Image">
+        </div>
+
+        <div class="section">
+            <label>Upload New Image</label>
+            <input type="file" name="recipe_image">
+        </div>
+
+        <button type="submit">Update Recipe</button>
+    </form>
+
+</div>
+{% comment %} update recipe form ends here {% endcomment %}
+
+
+
+{% endblock %}

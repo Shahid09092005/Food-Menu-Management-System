@@ -1,12 +1,140 @@
 {% extends 'base.html' %}
 
 {% block start %}
+<style>
+    nav {
+        background: #2563eb;
+    }
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f6fa;
+        margin: 0;
+        padding: 20px;
+    }
 
-<table>
-  <caption>
-    Student Report Table
-  </caption>
-  <form method="GET">
+    form {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    input[type="text"] {
+        width: 350px;
+        padding: 10px 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 10px 20px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    button:hover {
+        background: #0056b3;
+    }
+
+
+    table {
+        width: 90%;
+        margin: auto;
+        border-collapse: collapse;
+        background: white;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    caption {
+        caption-side: top;
+        font-size: 24px;
+        font-weight: bold;
+        padding: 15px;
+        color: #333;
+    }
+
+    th {
+        background: #007bff;
+        color: white;
+        padding: 12px;
+        text-align: center;
+    }
+
+    td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+    }
+
+    tbody tr:hover {
+        background: #f1f8ff;
+    }
+
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-top: 25px;
+    }
+
+    .pagination a {
+        text-decoration: none;
+        background: #007bff;
+        color: white;
+        padding: 8px 15px;
+        border-radius: 5px;
+        transition: 0.3s;
+    }
+
+    .pagination a:hover {
+        background: #0056b3;
+    }
+
+    .pagination span {
+        font-weight: bold;
+        padding: 8px 15px;
+        background: white;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+
+    @media(max-width: 768px) {
+
+        table {
+            width: 100%;
+            font-size: 14px;
+        }
+
+        form {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        input[type="text"] {
+            width: 90%;
+        }
+
+        .pagination {
+            flex-wrap: wrap;
+        }
+    }
+
+</style>
+<form method="GET">
     <input 
         type="text" 
         name="search" 
@@ -15,13 +143,19 @@
     >
     <button type="submit">Search</button>
 </form>
+
+<table>
+  <caption>
+    Student Report Table
+  </caption>
   <thead>
     <tr>
       <th scope="col">S.no</th>
-      <th scope="col">Student Name</th>
-      <th scope="col">Subject name</th>
-      <th scope="col">Mark Obtain</th>
-      <th scope="col">Department Name</th>
+      <th scope="col">Student ID</th>
+      <th scope="col">Name</th>
+      <th scope="col">Department</th>
+      <th scope="col">Gmail</th>
+      <th scope="col">Age</th>
     </tr>
   </thead>
 
@@ -29,10 +163,18 @@
     {% for stud in page_obj %}
         <tr>
             <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
-            <td>{{ stud.student_name.student_name }}</td>
-            <td>{{ stud.subject_name.subject_name }}</td>
-            <td>{{ stud.student_mark }}</td>
+            {% comment %} <a href="{% url 'delete_recipe' item.id %}"  {% endcomment %}
+            {% comment %} <td> <a href="{% url 'student_report_detail' stud.student_name.student_id.student_id %}"> {{ stud.student_name.student_id.student_id }}</a></td>
+             {% endcomment %}
+             <td>
+            <a href="{% url 'student_report_detail' stud.student_name.student_id.student_id %}">
+                {{ stud.student_name.student_id.student_id }}
+            </a>
+            </td>
+            <td>{{ stud.student_name }}</td>
             <td>{{ stud.student_name.student_department.department_name }}</td>
+            <td>{{ stud.student_name.student_email }}</td>
+            <td>{{ stud.student_name.student_age }}</td>
         </tr>
     {% empty %}
         <tr>
@@ -47,8 +189,8 @@
 <div class="pagination">
 
     {% if page_obj.has_previous %}
-        <a href="?page=1">First</a>
-        <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+        <a href="?page=1&search={{ search }}">First</a>
+        <a href="?page={{ page_obj.previous_page_number }}&search={{ search }}">Previous</a>
     {% endif %}
 
 
@@ -58,8 +200,9 @@
 
 
     {% if page_obj.has_next %}
-        <a href="?page={{ page_obj.next_page_number }}">Next</a>
-        <a href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+        <a href="?page={{ page_obj.next_page_number }}&search={{ search }}">Next</a>
+
+       <a href="?page={{ page_obj.paginator.num_pages }}&search={{ search }}">Last</a>
     {% endif %}
 
 </div>

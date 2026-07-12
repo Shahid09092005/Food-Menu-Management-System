@@ -18,7 +18,7 @@ class Department(models.Model):
         return self.department_name
     class Meta: #Meta is another special class inside a Django model. It tells Django extra information about the model.
         verbose_name = "Department" # this is a human-readable name for the model, which is used in the Django admin interface and other places where the model is displayed.
-        ordering = ['department_name'] #  ordering of the model's objects when they are retrieved from the database. In this case, the objects will be ordered by department_name in ascending order. for descending order we can use '-' before the field name like '-department_name'
+        # ordering = ['department_name'] #  ordering of the model's objects when they are retrieved from the database. In this case, the objects will be ordered by department_name in ascending order. for descending order we can use '-' before the field name like '-department_name'
         # db_table = "department_table"          # Custom database table name
     
 class StudentID(models.Model):
@@ -38,9 +38,8 @@ class StudentInfo(models.Model):
         return f"{self.student_name}"
     class Meta:
         verbose_name = "Student Information"
-        ordering = ['student_id']
+        # ordering = ['student_id']
         
-# student report
 # subject
 class Subject(models.Model):
     subject_id = models.AutoField(primary_key=True)
@@ -59,9 +58,7 @@ class StudentReport(models.Model):
     # student_name.student_name because student_name is a ForeignKey to StudentInfo model and we want to access the student_name field of StudentInfo model. so we use student_name.student_name
     class Meta:
         verbose_name = "Student Report"
-        ordering = ['student_name', 'subject_name']
+        # ordering = ['student_name']
         unique_together = ('student_name','subject_name')  # Ensure that each student can have only one report per per subject and student. This prevents duplicate reports for the same subject and student combination.
 
-
-    
     

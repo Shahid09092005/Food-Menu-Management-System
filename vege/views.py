@@ -6,7 +6,8 @@ from django.contrib import messages
 from django.contrib.auth import login,authenticate,logout
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.db.models import Q
+from django.db.models import *
+
 
 # Create your views here.
 @login_required(login_url='/login_recipe')
@@ -178,3 +179,23 @@ def get_student_report(request):
     page_obj = paginator.get_page(page_number)
 
     return render(request,'student.html',{"page_obj": page_obj,"page": "Student Report Page"})
+
+def student_report_detail(request,student_id):
+    # Fetch the specific student report based on the provided report_id
+    # student_report = StudentReport.objects.get(student_name__student_id__student_id=stud_id)
+    student_report = StudentReport.objects.filter(student_name__student_id__student_id=student_id)
+    # now student_report is a QuerySet
+    marks_obtain = student_report.aggregate(marks_obtain=Sum('student_mark'))
+    total_subject = student_report.aggregate(total_subject=Count('subject_name'))
+    total_marks = total_subject['total_subject']*100
+    percentage = (marks_obtain['marks_obtain'] / total_marks)
+    percentage = round(percentage * 100, 2)  # Convert to percentage and round to 2 decimal places
+    # status of studen whether is pass or fail
+    status="Pass"
+    for mk in student_report :
+        if (mk.student_mark <33):
+            status="Fail"
+            break
+    if percentage<33:
+        status = "Fail"
+    return render(request, 'student_detail.html', context={"student_report": student_report,"marks_obtain":marks_obtain,"total_marks":total_marks,"percentage":percentage,"status":status, "page": "Student Report Detail"})
