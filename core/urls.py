@@ -17,7 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from home.views import index, home, about,contact, success_page
-from vege.views import recipe,delete_recipe,update_recipe,login_recipe,register_recipe,logout_recipe
+from vege.views import recipe,delete_recipe,update_recipe,login_recipe,register_recipe,logout_recipe,get_student_report
 # for showing media files that was stored in the local folder
 from django.conf.urls.static import static
 from django.conf import settings
@@ -38,6 +38,7 @@ urlpatterns = [
     path('login_recipe/', login_recipe,name='login_page'),
     path('register_recipe/',register_recipe,name='register_page'),
     path('logout_recipe/', logout_recipe, name='logout_page'),
+    path('student_report/', get_student_report, name='student_report_page'),
 ]
 
 # for showing media files that was stored in the local folder

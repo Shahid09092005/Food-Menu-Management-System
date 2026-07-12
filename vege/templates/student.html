@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block start %}
+
+<table>
+  <caption>
+    Student Report Table
+  </caption>
+  <form method="GET">
+    <input 
+        type="text" 
+        name="search" 
+        placeholder="Search student, subject, department..."
+        value="{{ search }}"
+    >
+    <button type="submit">Search</button>
+</form>
+  <thead>
+    <tr>
+      <th scope="col">S.no</th>
+      <th scope="col">Student Name</th>
+      <th scope="col">Subject name</th>
+      <th scope="col">Mark Obtain</th>
+      <th scope="col">Department Name</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for stud in page_obj %}
+        <tr>
+            <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
+            <td>{{ stud.student_name.student_name }}</td>
+            <td>{{ stud.subject_name.subject_name }}</td>
+            <td>{{ stud.student_mark }}</td>
+            <td>{{ stud.student_name.student_department.department_name }}</td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="5">No student records found.</td>
+        </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+
+<!-- Pagination -->
+<div class="pagination">
+
+    {% if page_obj.has_previous %}
+        <a href="?page=1">First</a>
+        <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+    {% endif %}
+
+
+    <span>
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </span>
+
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Next</a>
+        <a href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+    {% endif %}
+
+</div>
+
+
+{% endblock %}

@@ -1,10 +1,12 @@
 from django.shortcuts import render,redirect
-from .models import vegetable
+from .models import vegetable ,StudentReport
 from django.contrib.auth.models import User
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.contrib.auth import login,authenticate,logout
 from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
+from django.db.models import Q
 
 # Create your views here.
 @login_required(login_url='/login_recipe')
@@ -107,8 +109,6 @@ def login_recipe(request):
             messages.error(request, "User does not exist.")
 
     return render(request, 'login.html', context={'page': "Login Page"})
-    
-
 # register_page
 def register_recipe(request):
     if request.method == 'POST':
@@ -139,9 +139,42 @@ def register_recipe(request):
             user.save()
             return redirect('/login_recipe')
     return render(request,'register.html',context={'page':"Register Page"})
-    
+# lgogout_recipe 
 def logout_recipe(request):
     # Log out the user
     logout(request)
     messages.success(request, "You have been logged out.")
     return redirect('login_page')   # use your login url name
+
+# student_report_page 
+# def get_student_report(request):
+#     # Fetcha ll student reports from the database
+#     dataquery = StudentReport.objects.all()
+#     paginator = Paginator(dataquery, 25)  # Show 25 contacts per page.
+#     page_number = request.GET.get("page")
+#     page_obj = paginator.get_page(page_number)
+#     return render(request, 'student.html', context={"page_obj": page_obj,'dataquery': dataquery, 'page': "Student Report Page"})
+#     #
+def get_student_report(request):
+    # Fetch all student reports from the database
+    dataquery = StudentReport.objects.all()
+
+    #  Search functionality
+    search = request.GET.get('search')
+    if search:
+        dataquery = dataquery.filter(
+            Q(student_name__student_name__icontains=search) |
+            Q(subject_name__subject_name__icontains=search) |
+            Q(student_mark__icontains=search) |
+            Q(student_name__student_department__department_name__icontains=search)
+        )
+    
+    # PAGINATION
+    # Show 25 records per page
+    paginator = Paginator(dataquery, 10)
+    # Get current page number from URL (?page=2)
+    page_number = request.GET.get("page")
+    # Get the page object
+    page_obj = paginator.get_page(page_number)
+
+    return render(request,'student.html',{"page_obj": page_obj,"page": "Student Report Page"})
